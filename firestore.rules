@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Enable unauthenticated read/write access to accommodate headless background servers and role-switching simulator clients
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

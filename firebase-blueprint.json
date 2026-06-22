@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile in the safety system",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "level": { "type": "string" },
+        "department": { "type": "string" },
+        "password": { "type": "string" },
+        "loginType": { "type": "string" }
+      },
+      "required": ["username", "fullName", "role", "level", "department"]
+    },
+    "Hazard": {
+      "title": "Hazard",
+      "description": "A safety hazard logged in the physical or digital layout",
+      "type": "object",
+      "properties": {
+        "hazardId": { "type": "string" },
+        "department": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string" },
+        "severity": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "beforePhoto": { "type": "string" },
+        "afterPhoto": { "type": "string" }
+      },
+      "required": ["hazardId", "department", "description", "status", "severity", "createdAt"]
+    },
+    "NearMiss": {
+      "title": "NearMiss",
+      "description": "A close-shave hazard condition",
+      "type": "object",
+      "properties": {
+        "department": { "type": "string" },
+        "description": { "type": "string" },
+        "severity": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["department", "description", "severity", "status", "createdAt"]
+    },
+    "BehavioralObservation": {
+      "title": "BehavioralObservation",
+      "description": "BBS observation entry",
+      "type": "object",
+      "properties": {
+        "observerOfficerName": { "type": "string" },
+        "targetDepartment": { "type": "string" },
+        "behaviorType": { "type": "string" },
+        "riskSeverity": { "type": "string" },
+        "bbsCategory": { "type": "string" },
+        "detailedObservationNotes": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["observerOfficerName", "targetDepartment", "behaviorType", "riskSeverity", "bbsCategory", "detailedObservationNotes", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time outside and in-app enterprise compliance notifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "status", "createdAt"]
+    },
+    "Escalation": {
+      "title": "Escalation",
+      "description": "Recorded SLA escalations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "hazardId": { "type": "string" },
+        "level": { "type": "number" },
+        "escalationRole": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "escalatedAt": { "type": "string" }
+      },
+      "required": ["id", "hazardId", "level", "escalationRole", "ownerName", "escalatedAt"]
+    },
+    "SlaRecord": {
+      "title": "SlaRecord",
+      "description": "SLA performance and resolution compliance logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "hazardId": { "type": "string" },
+        "elapsedMins": { "type": "number" },
+        "slaHours": { "type": "number" },
+        "isOverdue": { "type": "boolean" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "hazardId", "elapsedMins", "slaHours", "isOverdue", "timestamp"]
+    },
+    "AiPrediction": {
+      "title": "AiPrediction",
+      "description": "AI analysis predictive trend records",
+      "type": "object",
+      "properties": {
+        "department": { "type": "string" },
+        "recurringHazardType": { "type": "string" },
+        "accidentProbability": { "type": "number" },
+        "futureSafetyTrend": { "type": "string" }
+      },
+      "required": ["department", "recurringHazardType", "accidentProbability", "futureSafetyTrend"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Apparel Factory sector settings",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "riskScore": { "type": "number" },
+        "activeHazardsCount": { "type": "number" },
+        "incidentStreakDays": { "type": "number" }
+      },
+      "required": ["name", "riskScore", "activeHazardsCount", "incidentStreakDays"]
+    },
+    "SafetyRepositoryEntry": {
+      "title": "SafetyRepositoryEntry",
+      "description": "Consolidated security and safety records in the central master repository",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "recordType": { "type": "string" },
+        "department": { "type": "string" },
+        "description": { "type": "string" },
+        "severity": { "type": "string" },
+        "status": { "type": "string" },
+        "date": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "recordType", "department", "description", "severity", "status", "date", "reporterName", "updatedAt"]
+    },
+    "ProcessDeviation": {
+      "title": "ProcessDeviation",
+      "description": "Factual procedure violations and operational shortcuts logged on the factory floor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "reportedBy": { "type": "string" },
+        "department": { "type": "string" },
+        "dateTime": { "type": "string" },
+        "location": { "type": "string" },
+        "processName": { "type": "string" },
+        "violationType": { "type": "string" },
+        "description": { "type": "string" },
+        "evidencePhoto": { "type": "string" },
+        "relatedHazardId": { "type": "string" },
+        "relatedNearMissId": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "reportedBy", "department", "dateTime", "location", "processName", "violationType", "description"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Registered system user credentials"
+    },
+    "/hazards/{hazardId}": {
+      "schema": "Hazard",
+      "description": "Direct hazard records"
+    },
+    "/near_misses/{nearMissId}": {
+      "schema": "NearMiss",
+      "description": "Reported near miss occurrences"
+    },
+    "/behavioral_observations/{observationId}": {
+      "schema": "BehavioralObservation",
+      "description": "Behavior-based observation dossier logs"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "System event/compliance notifications"
+    },
+    "/escalations/{escalationId}": {
+      "schema": "Escalation",
+      "description": "Recorded tick escalation records"
+    },
+    "/sla_records/{recordId}": {
+      "schema": "SlaRecord",
+      "description": "Historic SLA resolution checkpoints"
+    },
+    "/ai_predictions/{predictionId}": {
+      "schema": "AiPrediction",
+      "description": "AI Predictive Trend analysis cache"
+    },
+    "/departments/{departmentName}": {
+      "schema": "Department",
+      "description": "Apparel factory sector settings"
+    },
+    "/safety_repository/{entryId}": {
+      "schema": "SafetyRepositoryEntry",
+      "description": "Consolidated master safety database entries"
+    },
+    "/process_deviations/{deviationId}": {
+      "schema": "ProcessDeviation",
+      "description": "Reported standard procedure violations and compliance omissions"
+    }
+  }
+}

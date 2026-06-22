@@ -1,0 +1,16 @@
+{
+  "name": "Safety Corner 360",
+  "short_name": "Safety 360",
+  "description": "Enterprise Hazard Management and SLA Escalation Simulator",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

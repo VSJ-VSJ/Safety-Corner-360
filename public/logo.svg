@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Cyan ribbon slope gradients -->
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="50%" stop-color="#00D5EC" />
+      <stop offset="100%" stop-color="#007F94" />
+    </linearGradient>
+    
+    <linearGradient id="cyanHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="40%" stop-color="#A5F9FF" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Vibrant Orange elements gradient matching the reference -->
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA100" />
+      <stop offset="100%" stop-color="#FF5500" />
+    </linearGradient>
+
+    <linearGradient id="ringCyanGrad" x1="0%" y1="30%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D5EC" />
+      <stop offset="100%" stop-color="#009EBA" />
+    </linearGradient>
+
+    <style>
+      .logo-text-bold {
+        font-family: 'Inter', system-ui, -apple-system, sora, sans-serif;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+      }
+    </style>
+  </defs>
+
+  <!-- Background dark canvas if needed, else transparent (transparent is standard, but let's make sure it is high contrast) -->
+
+  <!-- Outer Ring Left Segment: Cyan/Aqua Curve -->
+  <path
+    d="M 104 19 A 82 82 0 0 0 32.8 144"
+    stroke="url(#ringCyanGrad)"
+    stroke-width="15.5"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Outer Ring Right Segment: Vibrant Orange Curve -->
+  <path
+    d="M 132 21 M 132 21 A 82 82 0 0 1 176 112"
+    stroke="url(#orangeGrad)"
+    stroke-width="15.5"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Bottom-left Orange Dot -->
+  <circle 
+    cx="81.5" 
+    cy="176" 
+    r="9.5" 
+    fill="url(#orangeGrad)" 
+  />
+
+  <!-- Bottom-Right Orange "360" Text -->
+  <text
+    x="102"
+    y="186.5"
+    fill="url(#orangeGrad)"
+    font-size="36"
+    class="logo-text-bold"
+    text-anchor="start"
+  >360</text>
+
+  <!-- 3D Ribbon 'S' Logo - Underlying dark deep cyan border for drop-depth shadow -->
+  <path
+    d="M 133 76 C 96 76, 72 82, 72 96 C 72 111, 128 103, 128 119 C 128 135, 102 142, 69 142"
+    stroke="#004D5B"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+    opacity="0.75"
+  />
+
+  <!-- 3D Ribbon 'S' Logo - Main body of the 'S' -->
+  <path
+    d="M 133 76 C 96 76, 72 82, 72 96 C 72 111, 128 103, 128 119 C 128 135, 102 142, 69 142"
+    stroke="url(#cyanGrad)"
+    stroke-width="15.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+
+  <!-- 3D Ribbon 'S' Logo - Highlight overlay for glossy modern gradient ribbon fold look -->
+  <path
+    d="M 133 76 C 96 76, 72 82, 72 96 C 72 111, 100 108, 108 112"
+    stroke="url(#cyanHighlight)"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+</svg>
